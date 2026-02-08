@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uzum &mdash;Cube game</title>
+    <link rel="stylesheet" href="/css/base.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="shortcut icon"
+      href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYW29XRhquNDr_hl0oogqf5-VUuzju-g449Q&s"
+      type="image/x-icon"
+    />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"
+      integrity="sha512-+k1pnlgt4F1H8L7t3z95o3/KO+o78INEcXTbnoJQ/F2VqDVhWoaiVml/OEHv9HsVgxUaVW+IbiZPUJQfF/YxZw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+  </head>
+  <body class="bg-[#0A0B1A] h-screen">
+    <header class="header">
+      <div class="container">
+        <div class="header__inner">
+          <a href="/" class="logo">Uzum</a>
+
+          <ul class="menu">
+            <li><a href="#" class="menu__link">Games games</a></li>
+            <a href="/game.html" class="header__btn">more games</a>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <div class="banner min-h-[80vh]">
+      <div class="container">
+        <div class="banner__inner">
+          <aside class="aside">
+            <h1 class="aside__h">leader board</h1>
+            <ul class="aside__menu">
+              <div class="aside__user">
+                <h3 class="aside__h3">@Ryan</h3>
+                <span class="aside__span">200 clicks</span>
+              </div>
+              <div class="aside__user">
+                <h3 class="aside__h3">@Yungways</h3>
+                <span class="aside__span">180 clicks</span>
+              </div>
+              <div class="aside__user">
+                <h3 class="aside__h3">@RapidFlood</h3>
+                <span class="aside__span">120 clicks</span>
+              </div>
+              <div class="aside__user">
+                <h3 class="aside__h3">@BBoS'er</h3>
+                <span class="aside__span">90 clicks</span>
+              </div>
+              <div class="aside__user">
+                <h3 class="aside__h3">?</h3>
+                <span class="aside__span">0 clicks</span>
+              </div>
+            </ul>
+          </aside>
+          <div class="banner__gameboard">
+            <div class="banner__game__wrap">
+              <button>
+                <div class="box"></div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__wrap">
+          <span class="footer__span">
+            <span class="btc__">@bitcoin_bandits</span>    &mdash;   all rights
+            reserved
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const box = document.querySelector(".box");
+      let position = 0;
+      let difficulty = 0.5;
+
+      setInterval(() => {
+        position += 1 * difficulty;
+        if (position > 0) position = 0;
+        box.style.transform = `translateY(${position}px)`;
+
+        difficulty += 0.001;
+      }, 50);
+
+      document.querySelector("button").addEventListener("click", () => {
+        position -= 3 / difficulty;
+
+        if (position < -100) {
+          position -= 1;
+        }
+        if (position < -200) {
+          position -= 0.5;
+        }
+      });
+    </script>
+
+    <!-- <script src="/js/game.js"></script> -->
+  </body>
+</html>
